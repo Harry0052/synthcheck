@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An interactive aggregate contract check on official CMS Medicare enrollment counts.">
+<title>SynthCheck | Enrollment contract lab</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header><a class="wordmark" href="./">SynthCheck<span>.</span></a><a href="https://github.com/Harry0052/synthcheck">Source on GitHub</a></header>
+<main>
+<section class="intro">
+<p class="eyebrow">PUBLIC DATA DEMO / MEDICARE ENROLLMENT</p>
+<h1>Compare the query,<br>not just the table.</h1>
+<p>Choose two CMS snapshots and a tolerance. See where the state-level share of Medicare Advantage and other plan enrollment moves beyond your contract.</p>
+</section>
+<section class="lab" aria-labelledby="lab-title">
+<div class="section-heading"><div><p class="eyebrow">CONTRACT LAB</p><h2 id="lab-title">Enrollment share by state</h2></div><span class="badge">CMS public-use data</span></div>
+<form id="controls">
+<label>Reference snapshot<select name="before"><option value="2016-03">March 2016</option><option value="2025-03">March 2025</option><option value="2026-03">March 2026</option></select></label>
+<label>Candidate snapshot<select name="after"><option value="2016-03">March 2016</option><option value="2025-03">March 2025</option><option value="2026-03" selected>March 2026</option></select></label>
+<label>Tolerance in percentage points<input type="number" name="tolerance" min="0" max="100" step="0.01" value="5" required></label>
+<label class="toggle"><input type="checkbox" name="breaches"> Breaches only</label>
+</form>
+<p id="status" role="status" aria-live="polite">Loading verified aggregate snapshot…</p>
+<div class="results" tabindex="0" role="region" aria-label="Enrollment contract results">
+<table>
+<caption>Shares are shown to two decimals. Decisions use exact published counts, not rounded shares.</caption>
+<thead><tr><th scope="col">Area</th><th scope="col">Reference share</th><th scope="col">Candidate share</th><th scope="col">Change (pp)</th><th scope="col">Decision</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+</section>
+<section class="provenance"><div><h2>What this checks</h2><p>One row per jurisdiction and month. The two snapshots are joined by jurisdiction. The share is plan enrollment divided by total enrollment. A breach means the absolute difference exceeds the chosen tolerance, not that either CMS snapshot is wrong.</p></div>
+<div><h2>What stays out</h2><p>Only official state-level totals for the 50 states and D.C. are included. No person-level records, uploads, screening, or clinical recommendations. The separate Python CLI accepts only fully synthetic relational fixtures.</p>
+<a href="https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare-and-medicaid-reports/medicare-monthly-enrollment">CMS data and methodology</a> · <a href="./data/cms-state-enrollment.csv" download>Download aggregate extract</a></div></section>
+</main>
+<footer>Research software, not medical advice. Independent project, not affiliated with CMS.</footer>
+<noscript><p>JavaScript is required for the interactive checks. The public aggregate extract can be downloaded above.</p></noscript>
+</body>
+</html>

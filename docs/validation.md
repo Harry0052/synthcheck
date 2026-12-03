@@ -94,3 +94,26 @@ Marginal counts on the demo bundles match. The coverage query still fails becaus
 - OSV showed no published advisories for the pinned versions on the access date. That is not a permanent guarantee.
 - The dbt CLI was not used as a product dependency. P01 executed the published built-in test SQL on DuckDB and recorded that those tests do not emit this tolerance decision.
 - SynthCheck will not detect a privacy failure, a linkage, or a clinically wrong code. The report states that limit next to the findings.
+
+## Public browser aggregate demo
+
+The live browser demo is a real-data comparison, not a simulation. It does
+not feed CMS data into the synthetic-only CLI. California's published
+March 2016 share is 2,374,000 / 5,759,553 and its March 2026 share is
+3,697,768 / 7,224,130, a difference of approximately 9.967867 percentage
+points. A tolerance of 9.96 fails that check, and 9.97 passes. The code
+compares exact integer cross-products before formatting for display.
+There is no sampling model here and no statistical inference about
+patient behavior or CMS measurement error.
+
+On the public deployed page we verified 49 of 51 areas breach the default
+5-point cutoff, switching the reference to March 2025 yields one breach,
+the breaches-only filter shows one row, and a tolerance of 100 yields zero
+breaches with an explicit empty state. Node's test suite also checks same-
+period equality, full-outer group retention, exact cutoff decisions and
+zero-denominator display.
+
+The Python DuckDB/pytest suite was originally run by the MVP author, as
+recorded above. During development of this static demo, the local sandbox
+did not already have those two repo-declared dependencies; rerunning the
+unchanged Python suite is delegated to the existing hosted CI.

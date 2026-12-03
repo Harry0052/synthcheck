@@ -1,0 +1,43 @@
+name: Browser demo
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+
+concurrency:
+  group: synthcheck-demo-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: node --test --experimental-test-coverage demo/tests/*.test.mjs
+      - run: |
+          printf '%s  %s\n' 4be5f93d9156ae51e93af3741ba1e7e7ced3477ad46642920754c26a67635b15 demo/data/cms-state-enrollment.csv | sha256sum --check
+          node --check demo/app.mjs
+          mkdir pages
+          cp -r demo/index.html demo/style.css demo/app.mjs demo/core.mjs demo/data pages/
+      - name: Upload Pages bundle
+        if: github.ref == 'refs/heads/main' && vars.PUBLISH_GITHUB_PAGES == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: pages
+  deploy:
+    if: github.ref == 'refs/heads/main' && vars.PUBLISH_GITHUB_PAGES == 'true'
+    runs-on: ubuntu-latest
+    needs: verify
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

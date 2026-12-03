@@ -1,10 +1,36 @@
 # SynthCheck
 
+[![Live browser demo](https://img.shields.io/badge/demo-live-177e6b)](https://synthcheck-demo.harrymalhi.chatgpt.site/)
+[![CLI CI](https://github.com/Harry0052/synthcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/Harry0052/synthcheck/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Version](https://img.shields.io/github/v/tag/Harry0052/synthcheck)](https://github.com/Harry0052/synthcheck/tags)
+
 SynthCheck compares two fully synthetic clinic CSV bundles against one typed contract. It checks keys and foreign keys before it runs a small set of aggregate queries, then reports group-level drift against an explicit tolerance.
 
 The bundled demo keeps patient, visit, and task row counts equal while moving follow-up tasks. Distinct visits by clinic stay the same. Visit-to-follow-up coverage for the `north` clinic in `2024-01` changes from 4/5 (0.8) to 2/5 (0.4) and fails a five-percentage-point tolerance.
 
-SynthCheck does not accept real patient rows, and it does not give clinical advice. There is no separate hardware or model demo.
+SynthCheck does not accept real patient rows, and it does not give clinical advice. This is research software,
+not medical advice.
+
+## Live browser demo
+
+[Open the enrollment contract lab](https://synthcheck-demo.harrymalhi.chatgpt.site/).
+Choose any two March snapshots and set a percentage-point tolerance to see
+which jurisdiction groups breach it. At 5 points, March 2016 to March 2026
+flags 49 of 51 areas; March 2025 to March 2026 flags one. These are expected
+differences under a user-declared contract, not evidence of a CMS data error.
+
+Run the browser demo locally with `make demo`, then open
+`http://127.0.0.1:8000`. This needs only Python 3 and a modern browser; no
+packages or network calls beyond the local server. Run `make demo-test`
+with Node.js 22 or newer. The browser uses official published CMS state
+aggregates and has no upload or backend. The CLI below remains synthetic-only.
+
+See [source and lineage](docs/data-sources.md), [architecture](docs/ARCHITECTURE.md),
+and [foundation choices](docs/foundation.md). For an optional GitHub Pages
+mirror, set repository Pages source to GitHub Actions, then set the repository
+variable `PUBLISH_GITHUB_PAGES=true` and run the Browser demo workflow on
+`main`. Until this is enabled, the badge above points to the public Site.
 
 ## Requirements
 
