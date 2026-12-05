@@ -54,4 +54,6 @@ The same contract must also flag, in separate fixtures, a duplicate visit primar
 
 ## Non-goals for the first release
 
-SynthCheck does not synthesize data. It only checks bundles the generator in this repository, or the user, has already written. It does not rank generative models or emit a single fidelity score.
+The clinic checker does not synthesize data. It only checks bundles the generator in this repository, or the user, has already written. It does not rank generative models.
+
+Version 0.2 adds a separate measurement, not a leaderboard: one pinned Synthea cohort against the 21 published CMS chronic-condition rates for Massachusetts ages 65 and older. That report states mean absolute error, RMSE, and correlation. It is not a claim that Synthea implements the CMS claims algorithms.

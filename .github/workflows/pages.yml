@@ -1,0 +1,61 @@
+name: Browser demo
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: synthcheck-pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Test the browser modules
+        run: node --test demo/tests/*.test.mjs
+
+      - name: Check published extracts
+        run: |
+          printf '%s  %s\n' 4be5f93d9156ae51e93af3741ba1e7e7ced3477ad46642920754c26a67635b15 demo/data/cms-state-enrollment.csv | sha256sum --check
+          node --check demo/app.mjs
+          node --check demo/fidelity.mjs
+          test -f demo/data/fidelity.json
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
+      - name: Assemble the static site
+        run: |
+          mkdir -p pages/data
+          cp demo/index.html demo/style.css demo/app.mjs demo/core.mjs demo/fidelity.mjs pages/
+          cp demo/data/fidelity.json demo/data/cms-state-enrollment.csv pages/data/
+          test -s pages/index.html
+          test -s pages/data/fidelity.json
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: pages
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

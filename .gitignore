@@ -7,3 +7,5 @@ dist/
 build/
 reports/
 .venv/
+synthea-output/
+output/

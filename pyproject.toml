@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "synthcheck"
-version = "0.1.0"
-description = "Check fully synthetic relational clinic bundles against a declared integrity and aggregate-query contract."
+version = "0.2.0"
+description = "Check fully synthetic clinic bundles, and measure a Synthea cohort against published CMS chronic-condition rates."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

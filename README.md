@@ -1,94 +1,96 @@
 # SynthCheck
 
-SynthCheck compares two fully synthetic clinic CSV bundles against one typed contract. It checks keys and foreign keys before it runs a small set of aggregate queries, then reports group-level drift against an explicit tolerance.
+[![Live demo](https://img.shields.io/badge/demo-GitHub%20Pages-1f4a45)](https://harry0052.github.io/synthcheck/)
+[![CLI CI](https://github.com/Harry0052/synthcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/Harry0052/synthcheck/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-The bundled demo keeps patient, visit, and task row counts equal while moving follow-up tasks. Distinct visits by clinic stay the same. Visit-to-follow-up coverage for the `north` clinic in `2024-01` changes from 4/5 (0.8) to 2/5 (0.4) and fails a five-percentage-point tolerance.
+**Live demo:** https://harry0052.github.io/synthcheck/
 
-SynthCheck does not accept real patient rows, and it does not give clinical advice. There is no separate hardware or model demo.
+The same page is also on the earlier host, https://synthcheck-demo.harrymalhi.chatgpt.site/, until that mirror is retired.
 
-## Requirements
+**Language:** Python 3.11 or newer for the clinic checker and the fidelity measurement. The public demo is static HTML, CSS, and JavaScript. No build step.
 
-- Python 3.11 or newer. The commands below were run on Python 3.12.3.
-- No database server, account, or network access at run time.
+## The measured gap
 
-Runtime dependency: [DuckDB](https://duckdb.org) 1.4.2 (MIT). Tests use pytest 9.2.0 (MIT). The package build uses setuptools 84.2.1 (MIT).
+**Ischemic Heart Disease is 52.32 points higher than 2017 Medicare.**
 
-## Install
+Synthea 4.0.0, seed 16, produced 2,511 living Massachusetts patients aged 65–110 on 31 December 2017. Ischemic heart disease is 78.38% in that cohort and 26.06% among Massachusetts fee-for-service Medicare beneficiaries aged 65 and older in the CMS file for the year ending 31 December 2017. The primary code, SNOMED 414545008, is on 1,876 of those 2,511 people. The binomial standard error of the Synthea share is 0.82 points.
 
-From a checkout of this repository:
+Across all 21 published conditions the mean absolute gap is **9.32 percentage points** (RMSE 15.03, correlation 0.73). The generator is not uniformly high. Depression is 0.36% against the CMS rate of 18.40% (9 people). Heart failure is 1.08% against 14.14%. Alzheimer's disease is 0.08 points apart (12.54% versus 12.62%). Twelve of the 21 gaps are wider than 5 points.
+
+![SynthCheck demo: ischemic heart disease is 52.32 points higher than the 2017 CMS Massachusetts rate](docs/images/demo-desktop.png)
+
+The CMS file is a U.S. government work, 236,124 data rows, of which this comparison uses the 21 Massachusetts ages-65+ rows. Synthea is Apache-2.0 and is not bundled. Sources, checksums, and the cohort rule are in [docs/data-sources.md](docs/data-sources.md). The full table is in [docs/validation.md](docs/validation.md).
+
+This is research software, not medical advice, and not a Medicare claims simulator. Synthea's modules are not the CMS claims algorithms. The gap includes that definition difference.
+
+## Architecture
+
+```mermaid
+flowchart TD
+  subgraph clinic [Python clinic checker]
+    Bundles[Fictional CSV bundles] --> Checks[Manifest, keys, and foreign keys]
+    Contract[Typed query contract] --> Checks
+    Checks --> Duck[Parameterized DuckDB]
+    Duck --> Report[JSON or HTML report]
+  end
+  subgraph fidelity [Public fidelity demo]
+    Synthea[Synthea 4.0.0 CSV] --> Measure[Age filter and condition crosswalk]
+    Chronic[CMS 2017 chronic conditions] --> Measure
+    Measure --> Page[Static page]
+    Enroll[CMS monthly enrollment, 153 state-months] --> Page
+  end
+```
+
+The clinic checker never reads the CMS files. The browser never uploads a file. Details are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Run the demo locally
+
+```bash
+make demo
+```
+
+Open http://127.0.0.1:8000. Relative URLs are used so the same files work on GitHub Pages under `/synthcheck/`. `make demo-test` runs the Node tests.
+
+## Reproduce the fidelity numbers
+
+The patient-level Synthea CSVs are not in git. They contain synthetic identifiers. With Java 17 or newer, the pinned command is in [docs/data-sources.md](docs/data-sources.md). Then:
+
+```bash
+python -m pip install -e .
+python -m synthcheck fidelity \
+  --synthea-dir /path/to/csv \
+  --cms /path/to/CC_R20_P08_v10_D17_WWDSE_Cond.csv \
+  --json demo/data/fidelity.json
+```
+
+`tests/test_fidelity.py` recomputes the summary from the committed counts and the 21 CMS rows, and checks that this README still quotes the headline.
+
+## Clinic checker
+
+The checker compares two fully synthetic clinic CSV bundles against one typed contract. It checks keys and foreign keys before a small set of aggregate queries, then reports group-level drift against an explicit tolerance.
+
+The bundled fixture keeps patient, visit, and task row counts equal while moving follow-up tasks. Visit-to-follow-up coverage for the `north` clinic in `2024-01` changes from 4/5 (0.8) to 2/5 (0.4) and fails a five-percentage-point tolerance. It does not accept real patient rows.
+
+Requirements: Python 3.11 or newer. Runtime dependency [DuckDB](https://duckdb.org) 1.4.2 (MIT). Tests use pytest 9.2.0 (MIT). The package build uses setuptools 84.2.1 (MIT).
 
 ```bash
 python -m pip install -e ".[dev]"
-```
-
-Omit `.[dev]` if you only want to run the demo and do not need pytest.
-
-## Demo
-
-```bash
 python -m synthcheck compare fixtures/reference fixtures/changed \
   --contract fixtures/contract/clinic.json \
   --json reports/demo.json \
   --html reports/demo.html
 ```
 
-Expected result:
-
-- Exit code `1`. The candidate breaches the contract. Exit code `0` would mean every declared group was inside tolerance and both bundles passed integrity.
-- `reports/demo.json` is the machine-readable report. Proportions are exact strings such as `"0.8"`. Percentages are not stored there.
-- `reports/demo.html` is the human report. Coverage is shown as `0.8 (80.0%)` and `0.4 (40.0%)`, with denominators `4/5` and `2/5`.
-- Integrity is `pass` for both bundles. `distinct_visits_by_clinic` passes at 5 and 5. `distinct_assigned_tasks` passes at 10 and 10. `visit_follow_up_coverage_by_month` fails for `north` (absolute delta `0.4`) and `south` (absolute delta `0.2`). The tolerance is absolute `0.05`.
-- A saved copy of this run is in `docs/evidence/p04-demo.json` and `docs/evidence/p04-demo.html`.
-
-`python -m synthcheck --help` lists the commands. Diagnostics go to stderr. The JSON file is the stable machine output.
-
-Exit codes:
-
-| Code | Meaning |
-| --- | --- |
-| 0 | Integrity passed, and no group breached its tolerance. A ratio with a zero denominator is `unavailable`, which is not a breach. |
-| 1 | Integrity finding or tolerance breach. |
-| 2 | The input cannot be evaluated: bad path, traversal, oversized file, hash mismatch, unknown operator, external reference, or a bundle that is not declared fully synthetic. |
-
-Check one bundle:
-
-```bash
-python -m synthcheck validate fixtures/reference --contract fixtures/contract/clinic.json
-python -m synthcheck validate fixtures/invalid/traversal --contract fixtures/contract/clinic.json
-```
-
-The first command exits `0`. The second exits `2` and names `path_traversal`.
-
-## Tests
+Expected result: exit code `1`. Integrity passes. North coverage fails at absolute delta `0.4`. A saved copy of an earlier run is in `docs/evidence/`. Exit code `0` would mean every declared group was inside tolerance. Exit code `2` means the input cannot be evaluated.
 
 ```bash
 python -m pytest
+node --test demo/tests/*.test.mjs
 ```
-
-The hand-counted oracle for the demo is `fixtures/oracle/reference_vs_changed.json`.
-
-## Fixture data
-
-Every bundled row is fictional and was written by `scripts/generate_fixtures.py` (generator `synthcheck-fixture-generator` 0.1.0, seed `16`). The rows are enumerated in that script. The seed names the revision; it is not a draw from a patient extract. Terms are in `fixtures/DATA_TERMS.md`. Regenerate with:
-
-```bash
-python scripts/generate_fixtures.py
-```
-
-## Contract
-
-`fixtures/contract/clinic.json` is version `1`. It declares column types, primary keys, foreign keys, and three queries:
-
-- distinct visits grouped by clinic
-- visit-to-follow-up coverage by clinic and month
-- distinct assigned tasks
-
-The query language allows `count_distinct`, `ratio`, `month`, `eq`, `month_eq`, and `exists` along a declared foreign key. Other operators are rejected. Timestamps are interpreted in the contract timezone (`UTC` in the demo) before the month bucket is taken.
 
 ## License
 
-This repository is [MIT](LICENSE), copyright 2026 Harry Malhi. DuckDB, pytest, and setuptools are third-party MIT packages and are not vendored.
+[MIT](LICENSE), copyright 2026 Harry Malhi. Third-party notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-## Contributing and security
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). The version history is [CHANGELOG.md](CHANGELOG.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and [CHANGELOG.md](CHANGELOG.md).

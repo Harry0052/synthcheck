@@ -1,96 +1,123 @@
 # Validation
 
-Access date: 2026-11-23. Scope: the fully synthetic fixtures in this repository. No external clinical dataset was used.
+Access date for the fidelity run and the remeasured clinic suite: 2026-12-04.
+The sections below are what was run. They replace the older statement that no
+external dataset was used. The clinic fixtures are still fictional. The
+fidelity section uses the CMS file and the Synthea export named in
+[data sources](data-sources.md).
 
-## Environment
+## Fidelity: Synthea against CMS, Massachusetts, ages 65+
 
-- Host: Linux 6.12.113+ x86_64, glibc 2.39 (`Linux-6.12.113+-x86_64-with-glibc2.39`)
-- Python: 3.12.3
-- DuckDB: 1.4.2
-- pytest: 9.2.0
-- setuptools: 84.2.1 (build backend only)
+Environment for the generator: OpenJDK 21.0.13, Synthea 4.0.0 jar
+`ed43c20ad40ba5c3bc724503a5af032715fe3c491620b766148e7c2361e6ecc1`.
+The measurement command was:
 
-OSV.dev queries for those three versions, ecosystem PyPI, returned no vulnerability entries on the access date.
+```bash
+python -m synthcheck fidelity \
+  --synthea-dir /path/to/synthea/csv \
+  --cms /path/to/CC_R20_P08_v10_D17_WWDSE_Cond.csv \
+  --json demo/data/fidelity.json
+```
 
-## Fixture
+Cohort: 2,511 living Massachusetts patients aged 65–110 on 2017-12-31, from a
+run with `-s 16 -cs 16 -p 2000 -a 65-110 -r 20171231 Massachusetts`.
+Reference: 21 unsuppressed CMS rows, Massachusetts, age `65+`, demographic
+level `All`. CMS `Prvlnc` is kept as a 0–1 proportion (`0.6018` = 60.18%).
 
-`fixtures/` is 24,161 bytes. The CSV files together are 4,560 bytes. The demo bundles each have 10 patient rows, 10 visit rows, and 10 task rows. Generator `synthcheck-fixture-generator` 0.1.0, seed 16. Counts below were calculated from the enumerated rows and checked against `fixtures/oracle/reference_vs_changed.json`.
+Summary, recomputed from the committed counts by `tests/test_fidelity.py`:
 
-## Commands and observed results
+| Metric | Value |
+| --- | --- |
+| Conditions | 21 |
+| Mean absolute error | 9.32 percentage points |
+| RMSE | 15.03 percentage points |
+| Pearson correlation | 0.73 |
+| Largest absolute gap | Ischemic heart disease, +52.32 points (78.38% vs 26.06%, 1,968 people, SE 0.82) |
 
-Install and tests:
+The standard error is the binomial standard error of the Synthea proportion.
+CMS rates are treated as fixed. A normal approximation at 0 or 2,511 events
+is a poor interval; schizophrenia and autism have a displayed SE of 0.00 for
+that reason. The ischemic-heart-disease gap is about 64 times its standard
+error, so it is not a small-sample fluke inside this cohort. It is still not
+a pure estimate of algorithmic error: Synthea modules are not the CMS claims
+rules.
+
+| Condition | CMS | Synthea | Patients | Gap (pp) | SE (pp) |
+| --- | --- | --- | --- | --- | --- |
+| Ischemic Heart Disease | 26.06% | 78.38% | 1,968 | +52.32 | 0.82 |
+| Osteoporosis | 8.31% | 34.29% | 861 | +25.98 | 0.95 |
+| Diabetes | 23.78% | 41.90% | 1,052 | +18.12 | 0.98 |
+| Depression | 18.40% | 0.36% | 9 | -18.04 | 0.12 |
+| Heart Failure | 14.14% | 1.08% | 27 | -13.06 | 0.21 |
+| Hypertension | 60.18% | 49.06% | 1,232 | -11.12 | 1.00 |
+| Arthritis | 32.20% | 22.66% | 569 | -9.54 | 0.84 |
+| Drug/Substance Abuse | 1.62% | 10.31% | 259 | +8.69 | 0.61 |
+| COPD | 10.91% | 3.39% | 85 | -7.52 | 0.36 |
+| Cancer | 10.65% | 17.60% | 442 | +6.95 | 0.76 |
+| Chronic Kidney Disease | 24.80% | 31.66% | 795 | +6.86 | 0.93 |
+| Asthma | 5.68% | 0.24% | 6 | -5.44 | 0.10 |
+| Atrial Fibrillation | 11.34% | 7.33% | 184 | -4.01 | 0.52 |
+| Stroke | 3.95% | 0.16% | 4 | -3.79 | 0.08 |
+| Schizophrenia and Other Psychotic Disorders | 2.31% | 0.00% | 0 | -2.31 | 0.00 |
+| Hyperlipidemia | 49.84% | 50.94% | 1,279 | +1.10 | 1.00 |
+| Hepatitis (Chronic Viral B & C) | 0.55% | 0.08% | 2 | -0.47 | 0.06 |
+| Alcohol Abuse | 2.42% | 2.27% | 57 | -0.15 | 0.30 |
+| Alzheimer's Disease/Dementia | 12.62% | 12.54% | 315 | -0.08 | 0.66 |
+| Autism Spectrum Disorders | 0.05% | 0.00% | 0 | -0.05 | 0.00 |
+| HIV/AIDS | 0.15% | 0.12% | 3 | -0.03 | 0.07 |
+
+Twelve of the 21 absolute gaps are wider than 5 percentage points. Alzheimer's
+disease (0.08 points), alcohol abuse (0.15), and hyperlipidemia (1.10) land
+close to the published rates. Depression and heart failure are the large gaps
+in the other direction.
+
+Ischemic heart disease is not an artifact of counting bypass history. The
+primary code, SNOMED `414545008` "Ischemic heart disease (disorder)", is on
+1,876 of the 2,511 people. History of infarction and history of bypass are
+also mapped, and they do not create the result on their own. Cancer is only
+breast, colorectal, lung, and prostate, including carcinoma in situ of those
+sites, and excluding metastases, skin, and suspected cancer. Prediabetes,
+unhealthy alcohol drinking, and screening encounters are unmatched on purpose.
+The unmatched list is `data/fidelity/unmatched.csv`.
+
+What this does not show: a national Medicare population, Medicare Advantage,
+a claims replay, or a ranking of generators. Sex is 1,308 female and 1,203
+male in the cohort. The CMS rates are not sex-adjusted. People who died during
+2017 are in the CMS file and are not in this cohort.
+
+## Clinic checker
+
+Re-run on 2026-12-04. Host Linux, Python 3.12.3, DuckDB 1.4.2, pytest 9.2.0,
+Node.js 22.23.5.
 
 ```bash
 python -m pip install -e ".[dev]"
 python -m pytest
+node --test demo/tests/*.test.mjs
 ```
 
-Observed: `17 passed`.
+Observed: `22 passed` in pytest, and 8 passed in the Node test runner.
+The 17 clinic tests are unchanged in what they assert. Five more tests cover
+the fidelity math, the crosswalk, and the committed CMS slice
+(hypertension `0.6018`, diabetes `0.2378`, autism `0.0005`).
 
-Valid bundle:
+Five in-process comparisons of `fixtures/reference` and `fixtures/changed`
+took 0.0783, 0.0632, 0.0621, 0.0632, and 0.0591 seconds. The budget remains
+5 seconds for this fixture. The 2026-11-23 OSV.dev check was not repeated.
 
-```bash
-python -m synthcheck validate fixtures/reference --contract fixtures/contract/clinic.json
-```
+The hand oracle is still `fixtures/oracle/reference_vs_changed.json`. North
+coverage in 2024-01 is 4/5 versus 2/5, absolute delta 0.4, against a tolerance
+of 0.05. The browser enrollment check, on the 153-row extract, flags 49 of 51
+areas from March 2016 to March 2026 at 5 points, and only Vermont from March
+2025 to March 2026 (change -18.09 points). California's March 2016 share is
+2,374,000 / 5,759,553 and its March 2026 share is 3,697,768 / 7,224,130,
+displayed as +9.97 points. A tolerance of 9.96 fails that row and 9.97 passes.
+Those decisions are asserted in `demo/tests/aggregate.test.mjs`.
 
-Observed: exit `0`, stdout `valid: fixtures/reference`.
+## Limits that are still true
 
-Traversal:
-
-```bash
-python -m synthcheck validate fixtures/invalid/traversal --contract fixtures/contract/clinic.json
-```
-
-Observed: exit `2`, stderr `path_traversal: Bundle path leaves the bundle directory: ../patients.csv`.
-
-Demo:
-
-```bash
-python -m synthcheck compare fixtures/reference fixtures/changed \
-  --contract fixtures/contract/clinic.json \
-  --json reports/demo.json \
-  --html reports/demo.html
-```
-
-Observed: exit `1`.
-
-| Check | Expected | Observed |
-| --- | --- | --- |
-| Integrity | pass | pass |
-| Row counts | 10, 10, 10 on both sides | 10, 10, 10 on both sides |
-| North distinct visits | 5 vs 5, pass | 5 vs 5, pass |
-| South distinct visits | 5 vs 5, pass | 5 vs 5, pass |
-| North coverage, 2024-01 | 4/5 = 0.8 vs 2/5 = 0.4, absolute delta 0.4, fail | same, decision fail |
-| South coverage, 2024-01 | 4/5 = 0.8 vs 5/5 = 1, absolute delta 0.2, fail | same, decision fail |
-| Distinct tasks | 10 vs 10, pass | 10 vs 10, pass |
-| JSON percentage text | absent | `80.0%` is absent from the JSON |
-| HTML percentage | rounded in the report | `80.0%` and `40.0%` present |
-
-Other acceptance cases are asserted in `tests/test_acceptance.py` and `tests/test_cli_safety.py`:
-
-- An extra follow-up task on visit `V01` leaves coverage at 0.8 and changes the task count from 10 to 11.
-- Duplicate primary key `visits.visit_id` `V01` is reported on its own. Visit queries become unavailable. The task-count query still runs.
-- Orphan foreign key `tasks_visit_id_fkey` value `V99` is reported, and coverage is unavailable rather than a numeric miss.
-- A tasks file without `kind` is `missing_column`, separate from the key findings.
-- Clinics `west` and `east` appear when they exist on only one side, with decision `fail`.
-- February coverage has denominator 0 and state `unavailable`. The JSON value is null. The run status is `unavailable`, not a tolerance failure.
-- Unknown operator, `INSTALL httpfs`, an `https://` manifest path, a non-synthetic declaration, a hash mismatch, and a file over `max_csv_bytes` exit `2` with a named category.
-- A filter value `follow_up' OR '1'='1` matches 0 tasks. It is bound as a parameter.
-- An extra CSV column value `RAWROWSECRET` does not appear in the JSON or HTML report.
-- `read_csv_auto('/etc/passwd')` on the engine connection is rejected because external access is disabled.
-- `2024-02-01T04:30:00Z` normalized in `America/New_York` is `2024-01-31T23:30:00`.
-
-## Performance budget
-
-The supported demo is the comparison above. Five successive in-process runs took 0.0564, 0.0523, 0.0538, 0.0533, and 0.0526 seconds. The budget is 5 seconds, which leaves room for a cold process and a small CI runner while still failing a hang or an accidental full-table dump. The budget applies to this fixture, not to a 100,000-row bundle. The contract refuses inputs above its `max_csv_bytes` and `max_rows`, and the code additionally refuses limits above 5,000,000 bytes or 100,000 rows.
-
-## Domain safeguard
-
-Marginal counts on the demo bundles match. The coverage query still fails because its grain is clinic and month, the denominator is distinct visits, and the numerator is distinct visits that have a follow-up task. Invalid keys do not become a fake ratio: a duplicate visit key or a missing column taints the tables that query reads, and an orphan on a foreign key the query uses marks that query unavailable. SQL text from the contract is not executed. Only allowlisted operators are compiled, and values are parameters.
-
-## Residual limitations
-
-- The performance number is a local measurement on the synthetic demo, not a certified throughput.
-- OSV showed no published advisories for the pinned versions on the access date. That is not a permanent guarantee.
-- The dbt CLI was not used as a product dependency. P01 executed the published built-in test SQL on DuckDB and recorded that those tests do not emit this tolerance decision.
-- SynthCheck will not detect a privacy failure, a linkage, or a clinically wrong code. The report states that limit next to the findings.
+- The clinic checker will not detect a privacy failure, a linkage, or a wrong
+  clinical code.
+- A passing fidelity correlation does not make a synthetic file safe to treat
+  as Medicare claims.
+- The performance numbers are local timings, not a certified throughput.
