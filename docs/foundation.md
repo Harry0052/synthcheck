@@ -11,6 +11,6 @@
   standard BigInt cross-products before display rounding.
 - Great Expectations and pandera provide broad validation but are not substitutes
   for the specific two-bundle aggregate contract and make the standalone demo
-  heavier. SDV and Synthea are synthetic data generators; neither is necessary
-  to show observed CMS aggregate enrollment, and neither is used as validation
-  evidence for that observed data. No clinical extracts or credentials are needed.
+  heavier.
+- [Synthea](https://github.com/synthetichealth/synthea) 4.0.0 (Apache-2.0, The MITRE Corporation) is the open generator for the fidelity measurement. It is not a Python dependency and it is not vendored. The measured cohort is produced by a pinned jar, seed, and command recorded in `docs/validation.md`. Synthea is not a Medicare claims simulator; the crosswalk and the gap both say so.
+- SDV is not used. No clinical extracts or credentials are needed. The CMS files are public aggregates.

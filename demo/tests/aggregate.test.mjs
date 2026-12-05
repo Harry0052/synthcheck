@@ -21,7 +21,11 @@ test('real data: distinct periods change tolerance decisions', () => {
   assert.equal(ca.decision, 'Breach');
   assert.equal(compare(snapshots, first, last, 996).find(r => r.state === 'CA').decision, 'Breach');
   assert.equal(compare(snapshots, first, last, 997).find(r => r.state === 'CA').decision, 'Within tolerance');
-  assert.equal(compare(snapshots, middle, last, 500).filter(r => r.decision === 'Breach').length, 1);
+  const recent = compare(snapshots, middle, last, 500).filter(r => r.decision === 'Breach');
+  assert.equal(recent.length, 1);
+  assert.equal(recent[0].state, 'VT');
+  assert.equal(recent[0].deltaPoints.toFixed(2), '-18.09');
+  assert.equal(compare(snapshots, first, last, 500).filter(r => r.decision === 'Breach').length, 49);
 });
 
 test('same period matches at zero tolerance', () => {

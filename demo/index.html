@@ -3,41 +3,129 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="An interactive aggregate contract check on official CMS Medicare enrollment counts.">
-<title>SynthCheck | Enrollment contract lab</title>
+<meta name="description" content="SynthCheck measures a Synthea Massachusetts cohort against 2017 CMS fee-for-service chronic-condition prevalence.">
+<title>SynthCheck | Synthetic versus CMS Medicare</title>
 <link rel="stylesheet" href="./style.css">
 <script type="module" src="./app.mjs"></script>
 </head>
 <body>
-<header><a class="wordmark" href="./">SynthCheck<span>.</span></a><a href="https://github.com/Harry0052/synthcheck">Source on GitHub</a></header>
+<a class="skip" href="#finding">Skip to the measured finding</a>
+<header>
+  <a class="wordmark" href="./">SynthCheck<span>.</span></a>
+  <nav>
+    <a href="#comparison">Condition gaps</a>
+    <a href="#enrollment">Enrollment lab</a>
+    <a href="https://github.com/Harry0052/synthcheck">Source</a>
+  </nav>
+</header>
 <main>
-<section class="intro">
-<p class="eyebrow">PUBLIC DATA DEMO / MEDICARE ENROLLMENT</p>
-<h1>Compare the query,<br>not just the table.</h1>
-<p>Choose two CMS snapshots and a tolerance. See where the state-level share of Medicare Advantage and other plan enrollment moves beyond your contract.</p>
+<section class="hero">
+  <p class="eyebrow">Synthea 4.0.0 · CMS fee-for-service Medicare · Massachusetts · 2017</p>
+  <h1 id="headline">Ischemic Heart Disease is 52.32 points higher than 2017 Medicare.</h1>
+  <p id="finding" class="lede">Synthea 4.0.0, seed 16, produced 2,511 living Massachusetts patients aged 65–110 on 31 December 2017. Ischemic Heart Disease is 78.38% in that cohort and 26.06% among Massachusetts fee-for-service Medicare beneficiaries aged 65 and older in the CMS file for the year ending 31 December 2017, 52.32 percentage points higher. Across all 21 published conditions, the mean absolute gap is 9.32 percentage points (RMSE 15.03, correlation 0.73).</p>
+  <div id="stats" class="stats" aria-label="Summary of the fidelity measurement"></div>
 </section>
-<section class="lab" aria-labelledby="lab-title">
-<div class="section-heading"><div><p class="eyebrow">CONTRACT LAB</p><h2 id="lab-title">Enrollment share by state</h2></div><span class="badge">CMS public-use data</span></div>
-<form id="controls">
-<label>Reference snapshot<select name="before"><option value="2016-03">March 2016</option><option value="2025-03">March 2025</option><option value="2026-03">March 2026</option></select></label>
-<label>Candidate snapshot<select name="after"><option value="2016-03">March 2016</option><option value="2025-03">March 2025</option><option value="2026-03" selected>March 2026</option></select></label>
-<label>Tolerance in percentage points<input type="number" name="tolerance" min="0" max="100" step="0.01" value="5" required></label>
-<label class="toggle"><input type="checkbox" name="breaches"> Breaches only</label>
-</form>
-<p id="status" role="status" aria-live="polite">Loading verified aggregate snapshot…</p>
-<div class="results" tabindex="0" role="region" aria-label="Enrollment contract results">
-<table>
-<caption>Shares are shown to two decimals. Decisions use exact published counts, not rounded shares.</caption>
-<thead><tr><th scope="col">Area</th><th scope="col">Reference share</th><th scope="col">Candidate share</th><th scope="col">Change (pp)</th><th scope="col">Decision</th></tr></thead>
-<tbody id="rows"></tbody>
-</table>
-</div>
+
+<section class="panel" id="comparison" aria-labelledby="comparison-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Measured fidelity</p>
+      <h2 id="comparison-title">21 chronic conditions, same state and age band</h2>
+    </div>
+    <span class="badge">Public CMS file, not a sample</span>
+  </div>
+  <form id="fidelity-controls">
+    <label>Highlight gaps wider than
+      <input type="number" name="gap" min="0" max="100" step="0.01" value="5" required aria-describedby="fidelity-status">
+      percentage points
+    </label>
+  </form>
+  <p id="fidelity-status" class="status" role="status" aria-live="polite">Loading the fidelity report…</p>
+  <div class="legend" aria-hidden="true"><span class="swatch cms"></span> CMS 2017 <span class="swatch synthea"></span> Synthea cohort</div>
+  <div class="results" tabindex="0" role="region" aria-label="Condition prevalence comparison">
+    <table>
+      <caption>Shares are the published CMS proportion and the share of the Synthea cohort. The gap is Synthea minus CMS, in percentage points. Bars use the same 0–100% scale.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Condition</th>
+          <th scope="col">CMS</th>
+          <th scope="col">Synthea</th>
+          <th scope="col">Gap (pp)</th>
+          <th scope="col">Scale</th>
+        </tr>
+      </thead>
+      <tbody id="fidelity-rows"></tbody>
+    </table>
+  </div>
+  <p class="note">A condition counts if a mapped diagnosis overlaps calendar year 2017. CMS counts a beneficiary when fee-for-service claims met that condition’s algorithm. Those are different definitions, so the gap is not a pure sampling error. Cancer in the CMS file is breast, colorectal, lung, and prostate only. Unhealthy alcohol drinking, prediabetes, and suspected cancer are not counted.</p>
 </section>
-<section class="provenance"><div><h2>What this checks</h2><p>One row per jurisdiction and month. The two snapshots are joined by jurisdiction. The share is plan enrollment divided by total enrollment. A breach means the absolute difference exceeds the chosen tolerance, not that either CMS snapshot is wrong.</p></div>
-<div><h2>What stays out</h2><p>Only official state-level totals for the 50 states and D.C. are included. No person-level records, uploads, screening, or clinical recommendations. The separate Python CLI accepts only fully synthetic relational fixtures.</p>
-<a href="https://data.cms.gov/summary-statistics-on-beneficiary-enrollment/medicare-and-medicaid-reports/medicare-monthly-enrollment">CMS data and methodology</a> · <a href="./data/cms-state-enrollment.csv" download>Download aggregate extract</a></div></section>
+
+<section class="panel" id="enrollment" aria-labelledby="lab-title">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Same contract, a different question</p>
+      <h2 id="lab-title">Medicare Advantage share by state</h2>
+    </div>
+    <span class="badge">153 published state-months</span>
+  </div>
+  <p class="note">This block does not score Synthea. It joins official CMS Medicare Monthly Enrollment snapshots and flags jurisdictions whose plan-enrollment share moves by more than the tolerance you set. At 5 points, March 2016 to March 2026 flags 49 of 51 areas. March 2025 to March 2026 flags only Vermont, down 18.09 points.</p>
+  <form id="controls">
+    <label>Reference snapshot
+      <select name="before">
+        <option value="2016-03">March 2016</option>
+        <option value="2025-03">March 2025</option>
+        <option value="2026-03">March 2026</option>
+      </select>
+    </label>
+    <label>Candidate snapshot
+      <select name="after">
+        <option value="2016-03">March 2016</option>
+        <option value="2025-03">March 2025</option>
+        <option value="2026-03" selected>March 2026</option>
+      </select>
+    </label>
+    <label>Tolerance in percentage points
+      <input type="number" name="tolerance" min="0" max="100" step="0.01" value="5" required>
+    </label>
+    <label class="toggle"><input type="checkbox" name="breaches"> Breaches only</label>
+  </form>
+  <p id="status" class="status" role="status" aria-live="polite">Loading verified aggregate snapshot…</p>
+  <div class="results" tabindex="0" role="region" aria-label="Enrollment contract results">
+    <table>
+      <caption>Shares are shown to two decimals. Decisions use exact published counts, not rounded shares.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Area</th>
+          <th scope="col">Reference share</th>
+          <th scope="col">Candidate share</th>
+          <th scope="col">Change (pp)</th>
+          <th scope="col">Decision</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="provenance">
+  <div>
+    <h2>What was measured</h2>
+    <p>Synthea 4.0.0, seed 16 and clinician seed 16, wrote 6,007 Massachusetts patients (2,000 alive at the end of the run, 4,007 with a death date). The measured cohort is the 2,511 who were alive on 31 December 2017 and aged 65 to 110 that day: 1,997 with no death date in that age band, plus 514 who died later. Three living patients were under 65 on that date and were left out. The reference is the CMS Specific Chronic Conditions file <code>CC_R20_P08_v10_D17_WWDSE_Cond.csv</code>, Massachusetts, ages 65+, all sexes, year ending 31 December 2017. That file has 236,124 data rows. This page uses the 21 state rows for that slice. The ischemic-heart-disease standard error is 0.82 points, so the 52.32-point gap is not sampling noise inside this cohort.</p>
+    <p><a href="https://data.cms.gov/sites/default/files/2022-01/CC_R20_P08_v10_D17_WWDSE_Cond.csv">CMS chronic-conditions file</a> · <a href="./data/fidelity.json">Fidelity report</a> · <a href="./data/cms-state-enrollment.csv" download>Enrollment extract</a></p>
+  </div>
+  <div>
+    <h2>What this is not</h2>
+    <p>Not a Medicare claims simulator, not a privacy test, and not medical advice. Synthea’s modules are not the CMS claims algorithms. The separate Python clinic checker still accepts only fictional CSV bundles. No patient upload and no account.</p>
+    <p><a href="https://github.com/synthetichealth/synthea">Synthea</a>, Apache-2.0, is not bundled. CMS files are U.S. government works.</p>
+  </div>
+</section>
 </main>
-<footer>Research software, not medical advice. Independent project, not affiliated with CMS.</footer>
-<noscript><p>JavaScript is required for the interactive checks. The public aggregate extract can be downloaded above.</p></noscript>
+<footer>
+  <span>Research software, not medical advice. Independent project, not affiliated with CMS or MITRE.</span>
+  <a href="https://github.com/Harry0052/synthcheck">GitHub</a>
+</footer>
+<noscript>
+  <p>JavaScript is required to draw the comparison. The fidelity report and the enrollment extract are linked above and can be read directly.</p>
+</noscript>
 </body>
 </html>

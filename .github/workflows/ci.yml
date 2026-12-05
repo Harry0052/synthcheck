@@ -25,6 +25,9 @@ jobs:
       - name: Test
         run: python -m pytest
 
+      - name: Browser tests
+        run: node --test demo/tests/*.test.mjs
+
       - name: Fixture demo
         run: |
           set +e

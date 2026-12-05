@@ -1,0 +1,632 @@
+code,description,condition_rows
+314529007,Medication review due (situation),5799
+73595000,Stress (finding),3273
+160903007,Full-time employment (finding),3252
+66383009,Gingivitis (disorder),2397
+162864005,Body mass index 30+ - obesity (finding),2067
+274531002,Abnormal findings diagnostic imaging heart+coronary circulat (finding),1885
+160904001,Part-time employment (finding),1656
+714628002,Prediabetes (finding),1627
+224299000,Received higher education (finding),1485
+271737000,Anemia (disorder),1438
+266948004,Has a criminal record (finding),1409
+K02.9,Dental caries  unspecified,1407
+423315002,Limited social contact (finding),1334
+422650009,Social isolation (finding),1327
+706893006,Victim of intimate partner abuse (finding),1097
+237602007,Metabolic syndrome X (disorder),976
+161744009,Past pregnancy history of miscarriage (situation),912
+40055000,Chronic sinusitis (disorder),906
+741062008,Not in labor force (finding),864
+82423001,Chronic pain (finding),817
+473461003,Educated to high school level (finding),782
+278860009,Chronic low back pain (finding),601
+160968000,Risk activity involvement (finding),538
+424393004,Reports of violence in the environment (finding),531
+267020005,History of tubal ligation (situation),442
+105531004,Housing unsatisfactory (finding),388
+1121000119107,Chronic neck pain (finding),379
+K04.7,Periapical abscess without sinus,327
+161665007,History of renal transplant (situation),324
+K00.6,Disturbances in tooth eruption,321
+713458007,Lack of access to transportation (finding),317
+266934004,Transport problem (finding),317
+1187604002,Serving in military service (finding),301
+73438004,Unemployed (finding),281
+444814009,Viral sinusitis (disorder),280
+R69,Illness  unspecified,278
+68496003,Polyp of colon (disorder),250
+80394007,Hyperglycemia (disorder),248
+224295006,Only received primary school education (finding),244
+446654005,Refugee (person),241
+39898005,Sleep disorder (disorder),226
+K03.81,Cracked tooth,224
+K08.9,Disorder of teeth and supporting structures  unspecified,213
+428251008,History of appendectomy (situation),197
+197927001,Recurrent urinary tract infection (disorder),196
+M27.2,Inflammatory conditions of jaws,185
+K01.1,Impacted teeth,183
+K12.2,Cellulitis and abscess of mouth,180
+Z01.20,Encounter for dental examination and cleaning without abnormal findings,176
+195662009,Acute viral pharyngitis (disorder),167
+196416002,Impacted molars (disorder),162
+124171000119105,Chronic intractable migraine without aura (disorder),157
+1231000119100,History of aortic valve replacement (situation),151
+60573004,Aortic valve stenosis (disorder),149
+K09.0,Developmental odontogenic cysts,149
+78275009,Obstructive sleep apnea syndrome (disorder),147
+698306007,Awaiting transplantation of kidney (situation),144
+K08.0,Exfoliation of teeth due to systemic causes,140
+K05.10,Chronic gingivitis  plaque induced,135
+91302008,Sepsis (disorder),134
+713197008,Recurrent rectal polyp (disorder),133
+K08.8,Other specified disorders of teeth and supporting structures,127
+125605004,Fracture of bone (disorder),124
+10509002,Acute bronchitis (disorder),121
+80583007,Severe anxiety (panic) (finding),119
+S02.5XXA,Fracture of tooth (traumatic)  initial encounter for closed fracture,118
+10939881000119105,Unhealthy alcohol drinking behavior (finding),115
+C01,Malignant neoplasm of base of tongue,114
+K05.30,Chronic periodontitis  unspecified,111
+K02.63,Dental caries on smooth surface penetrating into pulp,100
+K08.409,Partial loss of teeth  unspecified cause  unspecified class,100
+C09.9,Malignant neoplasm of tonsil  unspecified,99
+C41.1,Malignant neoplasm of mandible,96
+C02.9,Malignant neoplasm of tongue  unspecified,95
+C76.0,Malignant neoplasm of head  face and neck,92
+K03.6,Deposits [accretions] on teeth,91
+Z51.0,Encounter for antineoplastic radiation therapy,88
+K04.90,Unspecified diseases of pulp and periapical tissues,88
+M27.8,Other specified diseases of jaws,84
+203646004,Adolescent idiopathic scoliosis (disorder),81
+K05.312,Chronic periodontitis  localized  moderate,81
+Z00.00,Encounter for general adult medical examination without abnormal findings,81
+203082005,Fibromyalgia (disorder),80
+48724000,Mitral valve regurgitation (disorder),80
+C32.9,Malignant neoplasm of larynx  unspecified,79
+C06.9,Malignant neoplasm of mouth  unspecified,79
+73430006,Sleep apnea (disorder),79
+83664006,Idiopathic atrophic hypothyroidism (disorder),78
+K04.4,Acute apical periodontitis of pulpal origin,77
+1290882004,History of seizure (situation),73
+128613002,Seizure disorder (disorder),73
+449868002,Smokes tobacco daily (finding),71
+K08.3,Retained dental root,69
+K05.32,Chronic periodontitis  generalized,64
+K05.313,Chronic periodontitis  localized  severe,64
+K05.6,Periodontal disease  unspecified,63
+C07,Malignant neoplasm of parotid gland,62
+Z41.8,Encounter for other procedures for purposes other than remedying health state,60
+D10.3,Benign neoplasm of other and unspecified parts of mouth,57
+C10.9,Malignant neoplasm of oropharynx  unspecified,57
+K13.70,Unspecified lesions of oral mucosa,56
+443165006,Osteoporotic fracture of bone (disorder),54
+1149222004,Overdose (disorder),54
+D16.5,Benign neoplasm of lower jaw bone,51
+C03.1,Malignant neoplasm of lower gum,51
+K05.322,Chronic periodontitis  generalized  moderate,49
+D10.1,Benign neoplasm of tongue,47
+Z40.8,Encounter for other prophylactic surgery,47
+M27.0,Developmental disorders of jaws,45
+C32.1,Malignant neoplasm of supraglottis,44
+K02.7,Dental root caries,43
+90560007,Gout,43
+K13.2,Leukoplakia and other disturbances of oral epithelium  including tongue,43
+K04.5,Chronic apical periodontitis,41
+C03.0,Malignant neoplasm of upper gum,41
+K02.53,Dental caries on pit and fissure surface penetrating into pulp,40
+312608009,Laceration - injury (disorder),40
+K04.6,Periapical abscess with sinus,40
+D10.39,Benign neoplasm of other parts of mouth,39
+84757009,Epilepsy (disorder),39
+60234000,Aortic valve regurgitation (disorder),37
+C77.0,Secondary and unspecified malignant neoplasm of lymph nodes of head  face and neck,37
+Z13.89,Encounter for screening for other disorder,36
+K13.21,Leukoplakia of oral mucosa  including tongue,36
+65966004,Fracture of forearm (disorder),35
+C14.0,Malignant neoplasm of pharynx  unspecified,35
+K13.79,Other lesions of oral mucosa,35
+K04.8,Radicular cyst,35
+C06.0,Malignant neoplasm of cheek mucosa,34
+Z13.9,Encounter for screening  unspecified,33
+C05.0,Malignant neoplasm of hard palate,33
+K13.29,Other disturbances of oral epithelium  including tongue,33
+C02.1,Malignant neoplasm of border of tongue,32
+C04.9,Malignant neoplasm of floor of mouth  unspecified,31
+K04.0,Pulpitis,31
+384709000,Sprain (morphologic abnormality),31
+43878008,Streptococcal sore throat (disorder),31
+127294003,Traumatic or nontraumatic brain injury (disorder),31
+K05.311,Chronic periodontitis  localized  slight,30
+K02.62,Dental caries on smooth surface penetrating into dentin,30
+D37.0,Neoplasm of uncertain behavior of lip  oral cavity and pharynx,30
+M27.49,Other cysts of jaw,30
+108631000119101,History of autologous bone marrow transplant (situation),28
+93143009,Leukemia  disease (disorder),28
+K08.499,Partial loss of teeth due to other specified cause  unspecified class,28
+C11.9,Malignant neoplasm of nasopharynx  unspecified,27
+M26.69,Other specified disorders of temporomandibular joint,27
+36971009,Sinusitis (disorder),27
+75498004,Acute bacterial sinusitis (disorder),26
+K00.0,Anodontia,26
+K08.109,Complete loss of teeth  unspecified cause  unspecified class,26
+C32.0,Malignant neoplasm of glottis,26
+C06.2,Malignant neoplasm of retromolar area,26
+M26.60,Temporomandibular joint disorder  unspecified,26
+408512008,Body mass index 40+ - severely obese (finding),25
+C05.1,Malignant neoplasm of soft palate,25
+K04.1,Necrosis of pulp,25
+58150001,Fracture of clavicle (disorder),24
+K08.20,Unspecified atrophy of edentulous alveolar ridge,24
+M26.63,Articular disc disorder of temporomandibular joint,23
+D16.4,Benign neoplasm of bones of skull and face,23
+K03.9,Disease of hard tissues of teeth  unspecified,23
+Z01.21,Encounter for dental examination and cleaning with abnormal findings,23
+44465007,Sprain of ankle (disorder),23
+361055000,Misuses drugs (finding),22
+307426000,Acute infective cystitis (disorder),21
+K05.323,Chronic periodontitis  generalized  severe,21
+95417003,Primary fibromyalgia syndrome (disorder),21
+C04.0,Malignant neoplasm of anterior floor of mouth,20
+C09.0,Malignant neoplasm of tonsillar fossa,20
+D00.0,Carcinoma in situ of lip  oral cavity and pharynx,19
+D10.0,Benign neoplasm of lip,18
+359817006,Closed fracture of hip (disorder),18
+K02.52,Dental caries on pit and fissure surface penetrating into dentin,18
+K08.419,Partial loss of teeth due to trauma  unspecified class,18
+427419006,Transformed migraine (disorder),18
+111287006,Tricuspid valve regurgitation (disorder),18
+M26.62,Arthralgia of temporomandibular joint,17
+33737001,Fracture of rib (disorder),17
+263102004,Fracture subluxation of wrist (disorder),17
+76571007,Septic shock (disorder),17
+C44.42,Squamous cell carcinoma of skin of scalp and neck,17
+K05.31,Chronic periodontitis  localized,15
+110030002,Concussion injury of brain (disorder),15
+153351000119102,History of peripheral stem cell transplant (situation),15
+C12,Malignant neoplasm of pyriform sinus,15
+K08.25,Moderate atrophy of the maxilla,15
+M26.609,Unspecified temporomandibular joint disorder  unspecified side,15
+D10.30,Benign neoplasm of unspecified part of mouth,14
+K05.321,Chronic periodontitis  generalized  slight,14
+K01.0,Embedded teeth,14
+C09.1,Malignant neoplasm of tonsillar pillar (anterior) (posterior),14
+D37.09,Neoplasm of uncertain behavior of other specified sites of the oral cavity,14
+16114001,Fracture of ankle (disorder),13
+65363002,Otitis media (disorder),13
+K08.439,Partial loss of teeth due to caries  unspecified class,13
+M26.633,Articular disc disorder of bilateral temporomandibular joint,12
+128188000,Cerebral palsy (disorder),12
+Z01.818,Encounter for other preprocedural examination,12
+C30.0,Malignant neoplasm of nasal cavity,12
+109989006,Multiple myeloma (disorder),12
+K02.3,Arrested dental caries,11
+Z13.6,Encounter for screening for cardiovascular disorders,11
+90460009,Injury of neck (disorder),11
+C13.9,Malignant neoplasm of hypopharynx  unspecified,11
+C90.00,Multiple myeloma not having achieved remission,11
+M27.62,Post-osseointegration biological failure of dental implant,11
+K08.26,Severe atrophy of the maxilla,11
+M27.40,Unspecified cyst of jaw,11
+39848009,Whiplash injury to neck (disorder),11
+62106007,Concussion with no loss of consciousness (disorder),10
+K09.9,Cyst of oral region  unspecified,10
+M27.9,Disease of jaws  unspecified,10
+Z00.01,Encounter for general adult medical examination with abnormal findings,10
+Z13.84,Encounter for screening for dental disorders,10
+S02.42XA,Fracture of alveolus of maxilla  initial encounter for closed fracture,10
+S02.5XXB,Fracture of tooth (traumatic)  initial encounter for open fracture,10
+C80.1,Malignant (primary) neoplasm  unspecified,10
+C41.0,Malignant neoplasm of bones of skull and face,10
+C31.0,Malignant neoplasm of maxillary sinus,10
+K08.50,Unsatisfactory restoration of tooth  unspecified,10
+48333001,Burn injury (morphologic abnormality),9
+K05.329,Chronic periodontitis  generalized  unspecified severity,9
+370247008,Facial laceration (disorder),9
+K13.6,Irritative hyperplasia of oral mucosa,9
+284551006,Laceration of foot (disorder),9
+283385000,Laceration of thigh (disorder),9
+C03.9,Malignant neoplasm of gum  unspecified,9
+56786000,Pulmonic valve stenosis (disorder),9
+221360009,Spasticity (finding),9
+K05.20,Aggressive periodontitis  unspecified,8
+K03.2,Erosion of teeth,8
+S02.609A,Fracture of mandible  unspecified  initial encounter for closed fracture,8
+235595009,Gastroesophageal reflux disease (disorder),8
+125601008,Injury of knee (disorder),8
+C31.9,Malignant neoplasm of accessory sinus  unspecified,8
+C06.1,Malignant neoplasm of vestibule of mouth,8
+79619009,Mitral valve stenosis (disorder),8
+M27.61,Osseointegration failure of dental implant,8
+M27.69,Other endosseous dental implant failure,8
+K03.3,Pathological resorption of teeth,8
+K05.4,Periodontosis,8
+D46.4,Refractory anemia  unspecified,8
+C79.89,Secondary malignant neoplasm of other specified sites,8
+70704007,Sprain of wrist (disorder),8
+M26.621,Arthralgia of right temporomandibular joint,7
+80967001,Dental caries,7
+K13.0,Diseases of lips,7
+K03.0,Excessive attrition of teeth,7
+32911000,Homeless (finding),7
+283371005,Laceration of forearm (disorder),7
+C05.9,Malignant neoplasm of palate  unspecified,7
+C56.9,Malignant neoplasm of unspecified ovary,7
+C02.2,Malignant neoplasm of ventral surface of tongue,7
+D37.02,Neoplasm of uncertain behavior of tongue,7
+K04.9,Other and unspecified diseases of pulp and periapical tissues,7
+233604007,Pneumonia (disorder),7
+C44.92,Squamous cell carcinoma of skin  unspecified,7
+315268008,Suspected prostate cancer (situation),7
+K05.21,Aggressive periodontitis  localized,6
+M26.631,Articular disc disorder of right temporomandibular joint,6
+698754002,Chronic paralysis due to lesion of spinal cord (disorder),6
+K08.131,Complete loss of teeth due to caries  class I,6
+K08.139,Complete loss of teeth due to caries  unspecified class,6
+K09.1,Developmental (nonodontogenic) cysts of oral region,6
+K11.7,Disturbances of salivary secretion,6
+K06.0,Gingival recession,6
+152621000119105,History of allotransplantation of bone marrow (situation),6
+161679004,History of artificial joint (situation),6
+284549007,Laceration of hand (disorder),6
+C02.4,Malignant neoplasm of lingual tonsil,6
+C08.9,Malignant neoplasm of major salivary gland  unspecified,6
+C73,Malignant neoplasm of thyroid gland,6
+K12.30,Oral mucositis (ulcerative)  unspecified,6
+K06.8,Other specified disorders of gingiva and edentulous alveolar ridge,6
+K08.401,Partial loss of teeth  unspecified cause  class I,6
+K08.431,Partial loss of teeth due to caries  class I,6
+M26.601,Right temporomandibular joint disorder  unspecified,6
+K11.20,Sialoadenitis  unspecified,6
+K11.5,Sialolithiasis,6
+C44.32,Squamous cell carcinoma of skin of other and unspecified parts of face,6
+M27.3,Alveolitis of jaws,5
+M26.623,Arthralgia of bilateral temporomandibular joint,5
+M26.603,Bilateral temporomandibular joint disorder  unspecified,5
+Z01.30,Encounter for examination of blood pressure without abnormal findings,5
+403190006,Epidermal burn of skin (disorder),5
+S02.2XXA,Fracture of nasal bones  initial encounter for closed fracture,5
+M27.1,Giant cell granuloma  central,5
+K13.4,Granuloma and granuloma-like lesions of oral mucosa,5
+110359009,Intellectual disability (disorder),5
+C43.0,Malignant melanoma of lip,5
+C00.0,Malignant neoplasm of external upper lip,5
+C32.3,Malignant neoplasm of laryngeal cartilage,5
+C02.8,Malignant neoplasm of overlapping sites of tongue,5
+M26.4,Malocclusion  unspecified,5
+K08.22,Moderate atrophy of the mandible,5
+D48.0,Neoplasm of uncertain behavior of bone and articular cartilage,5
+D49.0,Neoplasm of unspecified behavior of digestive system,5
+C79.51,Secondary malignant neoplasm of bone,5
+K08.23,Severe atrophy of the mandible,5
+162573006,Suspected lung cancer (situation),5
+1172608001,Accretion on tooth,4
+D10.2,Benign neoplasm of floor of mouth,4
+6072007,Bleeding from anus (disorder),4
+K05.11,Chronic gingivitis  non-plaque induced,4
+62564004,Concussion with loss of consciousness (disorder),4
+K02.51,Dental caries on pit and fissure surface limited to enamel,4
+K11.9,Disease of salivary gland  unspecified,4
+Z51.11,Encounter for antineoplastic chemotherapy,4
+Z13.31,Encounter for screening for depression,4
+53827007,Excessive salivation (disorder),4
+S02.610A,Fracture of condylar process of mandible  unspecified side  initial encounter for closed fracture,4
+S02.5XXS,Fracture of tooth (traumatic)  sequela,4
+K08.531,Fractured dental restorative material with loss of material,4
+K08.530,Fractured dental restorative material without loss of material,4
+C43.4,Malignant melanoma of scalp and neck,4
+C67.9,Malignant neoplasm of bladder  unspecified,4
+C02.0,Malignant neoplasm of dorsal surface of tongue,4
+C15.9,Malignant neoplasm of esophagus  unspecified,4
+C00.1,Malignant neoplasm of external lower lip,4
+C04.1,Malignant neoplasm of lateral floor of mouth,4
+C32.8,Malignant neoplasm of overlapping sites of larynx,4
+C39.0,Malignant neoplasm of upper respiratory tract  part unspecified,4
+M26.02,Maxillary hypoplasia,4
+K08.21,Minimal atrophy of the mandible,4
+K11.6,Mucocele of salivary gland,4
+D48.5,Neoplasm of uncertain behavior of skin,4
+D37.04,Neoplasm of uncertain behavior of the minor salivary glands,4
+K05.5,Other periodontal diseases,4
+M26.79,Other specified alveolar anomalies,4
+403191005,Partial thickness burn (disorder),4
+M27.51,Perforation of root canal space due to endodontic treatment,4
+398152000,Poor muscle tone (finding),4
+236077008,Protracted diarrhea (finding),4
+239720000,Tear of meniscus of knee (disorder),4
+K00.7,Teething syndrome,4
+31642005,Acute gingivitis,3
+67782005,Acute respiratory distress syndrome (disorder),3
+K05.213,Aggressive periodontitis  localized  severe,3
+M26.622,Arthralgia of left temporomandibular joint,3
+M26.632,Articular disc disorder of left temporomandibular joint,3
+24079001,Atopic dermatitis (disorder),3
+C44.31,Basal cell carcinoma of skin of other and unspecified parts of face,3
+D02.0,Carcinoma in situ of larynx,3
+D00.00,Carcinoma in situ of oral cavity  unspecified site,3
+D02.4,Carcinoma in situ of respiratory system  unspecified,3
+K08.101,Complete loss of teeth  unspecified cause  class I,3
+K08.129,Complete loss of teeth due to periodontal diseases  unspecified class,3
+K08.119,Complete loss of teeth due to trauma  unspecified class,3
+1086001000119108,Dental caries on smooth surface penetrating into pulp,3
+C83.31,Diffuse large B-cell lymphoma  lymph nodes of head  face  and neck,3
+157265008,Dislocation of hip joint (disorder),3
+S02.611A,Fracture of condylar process of right mandible  initial encounter for closed fracture,3
+S02.621A,Fracture of subcondylar process of right mandible  initial encounter for closed fracture,3
+S02.600A,Fracture of unspecified part of body of mandible  unspecified side  initial encounter for closed fracture,3
+K06.1,Gingival enlargement,3
+D18.00,Hemangioma unspecified site,3
+161622006,History of lower limb amputation (situation),3
+K06.3,Horizontal alveolar bone loss,3
+312157006,Infectious mediastinitis (disorder),3
+213150003,Kidney transplant failure and rejection (disorder),3
+M26.52,Limited mandibular range of motion,3
+C02.3,Malignant neoplasm of anterior two-thirds of tongue  part unspecified,3
+C13.1,Malignant neoplasm of aryepiglottic fold  hypopharyngeal aspect,3
+C71.9,Malignant neoplasm of brain  unspecified,3
+C49.0,Malignant neoplasm of connective and soft tissue of head  face and neck,3
+C10.2,Malignant neoplasm of lateral wall of oropharynx,3
+C00.4,Malignant neoplasm of lower lip  inner aspect,3
+C09.8,Malignant neoplasm of overlapping sites of tonsil,3
+C13.0,Malignant neoplasm of postcricoid region,3
+C08.0,Malignant neoplasm of submandibular gland,3
+C11.0,Malignant neoplasm of superior wall of nasopharynx,3
+M26.11,Maxillary asymmetry,3
+94503003,Metastatic malignant neoplasm to prostate (disorder),3
+K08.24,Minimal atrophy of maxilla,3
+D46.9,Myelodysplastic syndrome  unspecified,3
+K09.8,Other cysts of oral region  not elsewhere classified,3
+K11.8,Other diseases of salivary glands,3
+M26.12,Other jaw asymmetry,3
+C44.02,Squamous cell carcinoma of skin of lip,3
+C44.329,Squamous cell carcinoma of skin of other parts of face,3
+C44.320,Squamous cell carcinoma of skin of unspecified parts of face,3
+M26.6,Temporomandibular joint disorders,3
+234949000,Tooth eruption disorder,3
+288959006,Unable to swallow saliva (finding),3
+M26.10,Unspecified anomaly of jaw-cranial base relationship,3
+M26.30,Unspecified anomaly of tooth position of fully erupted tooth or teeth,3
+K04.3,Abnormal hard tissue formation in pulp,2
+M26.51,Abnormal jaw closure,2
+K05.00,Acute gingivitis  plaque induced,2
+K05.22,Aggressive periodontitis  generalized,2
+K05.219,Aggressive periodontitis  localized  unspecified severity,2
+M26.74,Alveolar mandibular hypoplasia,2
+M26.629,Arthralgia of temporomandibular joint  unspecified side,2
+D3A.00,Benign carcinoid tumor of unspecified site,2
+D21.0,Benign neoplasm of connective and other soft tissue of head  face and neck,2
+D21.12,Benign neoplasm of connective and other soft tissue of left upper limb  including shoulder,2
+D00.07,Carcinoma in situ of tongue,2
+C91.10,Chronic lymphocytic leukemia of B-cell type not having achieved remission,2
+C92.10,Chronic myeloid leukemia  BCR/ABL-positive  not having achieved remission,2
+5689008,Chronic periodontitis,2
+K08.191,Complete loss of teeth due to other specified cause  class I,2
+K08.199,Complete loss of teeth due to other specified cause  unspecified class,2
+K08.112,Complete loss of teeth due to trauma  class II,2
+M26.9,Dentofacial anomaly  unspecified,2
+C83.39,Diffuse large B-cell lymphoma  extranodal and solid organ sites,2
+C83.30,Diffuse large B-cell lymphoma  unspecified site,2
+62718007,Dribbling from mouth (finding),2
+Z41.1,Encounter for cosmetic surgery,2
+Z01.411,Encounter for gynecological examination (general) (routine) with abnormal findings,2
+Z01.810,Encounter for preprocedural cardiovascular examination,2
+Z13.5,Encounter for screening for eye and ear disorders,2
+M26.07,Excessive tuberosity of jaw,2
+S02.652B,Fracture of angle of left mandible  initial encounter for open fracture,2
+S02.612D,Fracture of condylar process of left mandible  subsequent encounter for fracture with routine healing,2
+S02.32XA,Fracture of orbital floor  left side  initial encounter for closed fracture,2
+S02.66XD,Fracture of symphysis of mandible  subsequent encounter for fracture with routine healing,2
+S02.602A,Fracture of unspecified part of body of left mandible  initial encounter for closed fracture,2
+K08.539,Fractured dental restorative material  unspecified,2
+707251008,Generalised chronic periodontitis,2
+K06.020,Generalized gingival recession  unspecified,2
+K06.2,Gingival and edentulous alveolar ridge lesions associated with trauma,2
+D18.09,Hemangioma of other sites,2
+429280009,History of amputation of foot (situation),2
+C81.90,Hodgkin lymphoma  unspecified  unspecified site,2
+M26.33,Horizontal displacement of fully erupted tooth or teeth,2
+444448004,Injury of medial collateral ligament of knee (disorder),2
+307731004,Injury of tendon of the rotator cuff of shoulder (disorder),2
+S02.411A,LeFort I fracture  initial encounter for closed fracture,2
+S02.411D,LeFort I fracture  subsequent encounter for fracture with routine healing,2
+K06.010,Localized gingival recession  unspecified,2
+C11.2,Malignant neoplasm of lateral wall of nasopharynx,2
+C13.8,Malignant neoplasm of overlapping sites of hypopharynx,2
+C05.8,Malignant neoplasm of overlapping sites of palate,2
+C16.9,Malignant neoplasm of stomach  unspecified,2
+C32.2,Malignant neoplasm of subglottis,2
+C76.1,Malignant neoplasm of thorax,2
+C64.9,Malignant neoplasm of unspecified kidney  except renal pelvis,2
+C90.01,Multiple myeloma in remission,2
+D37.01,Neoplasm of uncertain behavior of lip,2
+M26.29,Other anomalies of dental arch relationship,2
+M26.39,Other anomalies of tooth position of fully erupted tooth or teeth,2
+K12.1,Other forms of stomatitis,2
+K03.89,Other specified diseases of hard tissues of teeth,2
+22253000,Pain (finding),2
+K08.433,Partial loss of teeth due to caries  class III,2
+K08.429,Partial loss of teeth due to periodontal diseases  unspecified class,2
+K08.411,Partial loss of teeth due to trauma  class I,2
+K08.414,Partial loss of teeth due to trauma  class IV,2
+2556008,Periodontal disease,2
+91434003,Pulmonic valve regurgitation (disorder),2
+K04.2,Pulp degeneration,2
+K12.0,Recurrent oral aphthae,2
+30832001,Rupture of patellar tendon (disorder),2
+C78.0,Secondary malignant neoplasm of lung,2
+K00.1,Supernumerary teeth,2
+127295002,Traumatic brain injury (disorder),2
+C44.201,Unspecified malignant neoplasm of skin of unspecified ear and external auricular canal,2
+S02.402A,Zygomatic fracture  unspecified side  initial encounter for closed fracture,2
+K00.2,Abnormalities of size and form of teeth,1
+K03.1,Abrasion of teeth,1
+K11.3,Abscess of salivary gland,1
+65275009,Acute cholecystitis (disorder),1
+C92.00,Acute myeloblastic leukemia  not having achieved remission,1
+K11.22,Acute recurrent sialoadenitis,1
+65710008,Acute respiratory failure (disorder),1
+M26.612,Adhesions and ankylosis of left temporomandibular joint,1
+M26.61,Adhesions and ankylosis of temporomandibular joint,1
+K05.212,Aggressive periodontitis  localized  moderate,1
+1003755004,Allergy to Hevea brasiliensis latex protein (finding),1
+M26.72,Alveolar mandibular hyperplasia,1
+M26.71,Alveolar maxillary hyperplasia,1
+M26.73,Alveolar maxillary hypoplasia,1
+K03.5,Ankylosis of teeth,1
+M26.25,Anomalies of interarch distance,1
+M26.81,Anterior soft tissue impingement,1
+M26.653,Arthropathy of bilateral temporomandibular joint,1
+M26.639,Articular disc disorder of temporomandibular joint  unspecified side,1
+698303004,Awaiting transplantation of bone marrow (situation),1
+C44.311,Basal cell carcinoma of skin of nose,1
+D21.9,Benign neoplasm of connective and other soft tissue  unspecified,1
+D11.9,Benign neoplasm of major salivary gland  unspecified,1
+D10.6,Benign neoplasm of nasopharynx,1
+D10.5,Benign neoplasm of other parts of oropharynx,1
+D36.7,Benign neoplasm of other specified sites,1
+D10.4,Benign neoplasm of tonsil,1
+C83.70,Burkitt lymphoma  unspecified site,1
+D00.06,Carcinoma in situ of floor of mouth,1
+D00.08,Carcinoma in situ of pharynx,1
+D02.1,Carcinoma in situ of trachea,1
+K13.1,Cheek and lip biting,1
+373587001,Chiari malformation type II (disorder),1
+K08.13,Complete loss of teeth due to caries,1
+K08.134,Complete loss of teeth due to caries  class IV,1
+K08.113,Complete loss of teeth due to trauma  class III,1
+302297009,Congenital deformity of foot (disorder),1
+14760008,Constipation (finding),1
+M26.31,Crowding of fully erupted teeth,1
+C84.A8,Cutaneous T-cell lymphoma  unspecified  lymph nodes of multiple sites,1
+K02.6,Dental caries on smooth surface,1
+1085991000119107,Dental caries on smooth surface penetrating into dentin,1
+M26.50,Dentofacial functional abnormalities  unspecified,1
+C83.35,Diffuse large B-cell lymphoma  lymph nodes of inguinal region and lower limb,1
+K00.9,Disorder of tooth development  unspecified,1
+15802004,Dystonia (disorder),1
+Z01.00,Encounter for examination of eyes and vision without abnormal findings,1
+Z01.89,Encounter for other specified special examinations,1
+Z40.00,Encounter for prophylactic removal of unspecified organ,1
+Z00.121,Encounter for routine child health examination with abnormal findings,1
+Z13.0,Encounter for screening for diseases of the blood and blood-forming organs and certain disorders involving the immune mechanism,1
+Z51.81,Encounter for therapeutic drug level monitoring,1
+M27.53,Endodontic underfill,1
+K13.23,Excessive keratinized residual ridge mucosa,1
+S02.42XS,Fracture of alveolus of maxilla  sequela,1
+S02.42XD,Fracture of alveolus of maxilla  subsequent encounter for fracture with routine healing,1
+S02.652A,Fracture of angle of left mandible  initial encounter for closed fracture,1
+S02.650B,Fracture of angle of mandible  unspecified side  initial encounter for open fracture,1
+S02.651A,Fracture of angle of right mandible  initial encounter for closed fracture,1
+S02.612A,Fracture of condylar process of left mandible  initial encounter for closed fracture,1
+S02.612B,Fracture of condylar process of left mandible  initial encounter for open fracture,1
+S02.609B,Fracture of mandible  unspecified  initial encounter for open fracture,1
+S02.85XA,Fracture of orbit  unspecified  initial encounter for closed fracture,1
+S02.621D,Fracture of subcondylar process of right mandible  subsequent encounter for fracture with routine healing,1
+S02.66,Fracture of symphysis of mandible,1
+S02.66XA,Fracture of symphysis of mandible  initial encounter for closed fracture,1
+S02.5,Fracture of tooth (traumatic),1
+S02.5XXD,Fracture of tooth (traumatic)  subsequent encounter for fracture with routine healing,1
+S02.600B,Fracture of unspecified part of body of mandible  unspecified side  initial encounter for open fracture,1
+S02.600G,Fracture of unspecified part of body of mandible  unspecified side  subsequent encounter for fracture with delayed healing,1
+1734006,Fracture of vertebral column with spinal cord injury (disorder),1
+235919008,Gallbladder calculus (disorder),1
+C49.A2,Gastrointestinal stromal tumor of stomach,1
+K13.3,Hairy leukoplakia,1
+D18.01,Hemangioma of skin and subcutaneous tissue,1
+119481000119105,History of aortic valve repair (situation),1
+C81.99,Hodgkin lymphoma  unspecified  extranodal and solid organ sites,1
+230745008,Hydrocephalus (disorder),1
+K04.02,Irreversible pulpitis,1
+414564002,Kyphosis deformity of spine (disorder),1
+K06.012,Localized gingival recession  moderate,1
+S02.400A,Malar fracture  unspecified side  initial encounter for closed fracture,1
+C43.59,Malignant melanoma of other part of trunk,1
+C43.39,Malignant melanoma of other parts of face,1
+C10.1,Malignant neoplasm of anterior surface of epiglottis,1
+C49.9,Malignant neoplasm of connective and soft tissue  unspecified,1
+C49.4,Malignant neoplasm of connective and soft tissue of abdomen,1
+C49.22,Malignant neoplasm of connective and soft tissue of left lower limb  including hip,1
+C00.2,Malignant neoplasm of external lip  unspecified,1
+C31.2,Malignant neoplasm of frontal sinus,1
+C69.62,Malignant neoplasm of left orbit,1
+C56.2,Malignant neoplasm of left ovary,1
+C66.2,Malignant neoplasm of left ureter,1
+C00.9,Malignant neoplasm of lip  unspecified,1
+C22.8,Malignant neoplasm of liver  primary  unspecified as to type,1
+C40.22,Malignant neoplasm of long bones of left lower limb,1
+C30.1,Malignant neoplasm of middle ear,1
+C69.6,Malignant neoplasm of orbit,1
+C04.8,Malignant neoplasm of overlapping sites of floor of mouth,1
+C00.8,Malignant neoplasm of overlapping sites of lip,1
+C06.89,Malignant neoplasm of overlapping sites of other parts of mouth,1
+C25.3,Malignant neoplasm of pancreatic duct,1
+C47.0,Malignant neoplasm of peripheral nerves of head  face and neck,1
+C11.1,Malignant neoplasm of posterior wall of nasopharynx,1
+C10.3,Malignant neoplasm of posterior wall of oropharynx,1
+C69.61,Malignant neoplasm of right orbit,1
+C56.1,Malignant neoplasm of right ovary,1
+C63.2,Malignant neoplasm of scrotum,1
+C71.2,Malignant neoplasm of temporal lobe,1
+C37,Malignant neoplasm of thymus,1
+C62.90,Malignant neoplasm of unspecified testis  unspecified whether descended or undescended,1
+C15.3,Malignant neoplasm of upper third of esophagus,1
+M26.213,Malocclusion  Angle's class III,1
+M26.03,Mandibular hyperplasia,1
+M26.04,Mandibular hypoplasia,1
+S02.40DA,Maxillary fracture  left side  initial encounter for closed fracture,1
+S02.401A,Maxillary fracture  unspecified side  initial encounter for closed fracture,1
+S02.401B,Maxillary fracture  unspecified side  initial encounter for open fracture,1
+M26.01,Maxillary hyperplasia,1
+414667000,Meningomyelocele (disorder),1
+C4A.9,Merkel cell carcinoma  unspecified,1
+K13.22,Minimal keratinized residual ridge mucosa,1
+C90.0,Multiple myeloma,1
+D48.1,Neoplasm of uncertain behavior of connective and other soft tissue,1
+D48.7,Neoplasm of uncertain behavior of other specified sites,1
+D48.2,Neoplasm of uncertain behavior of peripheral nerves and autonomic nervous system,1
+D37.030,Neoplasm of uncertain behavior of the parotid salivary glands,1
+D39.10,Neoplasm of uncertain behavior of unspecified ovary,1
+D49.2,Neoplasm of unspecified behavior of bone  soft tissue  and skin,1
+M26.221,Open posterior occlusal relationship,1
+K08.51,Open restoration margins of tooth,1
+K12.31,Oral mucositis (ulcerative) due to antineoplastic therapy,1
+K12.33,Oral mucositis (ulcerative) due to radiation,1
+K13.5,Oral submucous fibrosis,1
+D23.71,Other benign neoplasm of skin of right lower limb  including hip,1
+K00.8,Other disorders of tooth development,1
+S02.19XD,Other fracture of base of skull  subsequent encounter for fracture with routine healing,1
+C91.Z1,Other lymphoid leukemia  in remission,1
+C83.80,Other non-follicular lymphoma  unspecified site,1
+K12.39,Other oral mucositis (ulcerative),1
+M27.59,Other periradicular pathology associated with previous endodontic treatment,1
+M26.09,Other specified anomalies of jaw size,1
+K08.403,Partial loss of teeth  unspecified cause  class III,1
+K08.434,Partial loss of teeth due to caries  class IV,1
+K08.412,Partial loss of teeth due to trauma  class II,1
+C90.11,Plasma cell leukemia in remission,1
+M27.63,Post-osseointegration mechanical failure of dental implant,1
+K03.7,Posteruptive color changes of dental hard tissues,1
+275408006,Postoperative renal failure (disorder),1
+1163220007,Pressure injury stage II (disorder),1
+K08.81,Primary occlusal trauma,1
+267064002,Retention of urine (disorder),1
+C7B.1,Secondary Merkel cell carcinoma,1
+C77.1,Secondary and unspecified malignant neoplasm of intrathoracic lymph nodes,1
+C79.81,Secondary malignant neoplasm of breast,1
+C78.7,Secondary malignant neoplasm of liver and intrahepatic bile duct,1
+C79.49,Secondary malignant neoplasm of other parts of nervous system,1
+C79.9,Secondary malignant neoplasm of unspecified site,1
+C83.09,Small cell B-cell lymphoma  extranodal and solid organ sites,1
+C83.08,Small cell B-cell lymphoma  lymph nodes of multiple sites,1
+C83.00,Small cell B-cell lymphoma  unspecified site,1
+76916001,Spina bifida occulta (disorder),1
+C44.629,Squamous cell carcinoma of skin of left upper limb  including shoulder,1
+C44.321,Squamous cell carcinoma of skin of nose,1
+C44.222,Squamous cell carcinoma of skin of right ear and external auricular canal,1
+262521009,Traumatic injury of spinal cord and/or vertebral column (disorder),1
+49915006,Tricuspid valve stenosis (disorder),1
+M26.00,Unspecified anomaly of jaw size,1
+S02.92XS,Unspecified fracture of facial bones  sequela,1
+C44.30,Unspecified malignant neoplasm of skin of other and unspecified parts of face,1
+68566005,Urinary tract infectious disease (disorder),1
+M26.34,Vertical displacement of fully erupted tooth or teeth,1

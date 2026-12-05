@@ -1,0 +1,71 @@
+condition,code,description
+Alcohol Abuse,7200002,Alcoholism (disorder)
+Alzheimer's Disease/Dementia,230265002,Familial Alzheimer's disease of early onset (disorder)
+Alzheimer's Disease/Dementia,26929004,Alzheimer's disease (disorder)
+Arthritis,201834006,Localized  primary osteoarthritis of the hand (disorder)
+Arthritis,239872002,Osteoarthritis of hip (disorder)
+Arthritis,239873007,Osteoarthritis of knee (disorder)
+Arthritis,69896004,Rheumatoid arthritis (disorder)
+Asthma,195967001,Asthma (disorder)
+Atrial Fibrillation,49436004,Atrial fibrillation (disorder)
+COPD,185086009,Chronic obstructive bronchitis (disorder)
+COPD,87433001,Pulmonary emphysema (disorder)
+Cancer,109838007,Overlapping malignant neoplasm of colon (disorder)
+Cancer,126906006,Neoplasm of prostate (disorder)
+Cancer,254632001,Small cell carcinoma of lung (disorder)
+Cancer,254637007,Non-small cell lung cancer (disorder)
+Cancer,254837009,Malignant neoplasm of breast (disorder)
+Cancer,363406005,Malignant neoplasm of colon (disorder)
+Cancer,424132000,Non-small cell carcinoma of lung  TNM stage 1 (disorder)
+Cancer,67811000119102,Primary small cell malignant neoplasm of lung  TNM stage 1 (disorder)
+Cancer,92691004,Carcinoma in situ of prostate (disorder)
+Cancer,93761005,Primary malignant neoplasm of colon (disorder)
+Cancer,C19,Malignant neoplasm of rectosigmoid junction
+Cancer,C20,Malignant neoplasm of rectum
+Cancer,C34.0,Malignant neoplasm of main bronchus
+Cancer,C34.11,Malignant neoplasm of upper lobe  right bronchus or lung
+Cancer,C34.31,Malignant neoplasm of lower lobe  right bronchus or lung
+Cancer,C34.9,Malignant neoplasm of unspecified part of bronchus or lung
+Cancer,C34.90,Malignant neoplasm of unspecified part of unspecified bronchus or lung
+Cancer,C34.91,Malignant neoplasm of unspecified part of right bronchus or lung
+Cancer,C50.419,Malignant neoplasm of upper-outer quadrant of unspecified female breast
+Cancer,C50.911,Malignant neoplasm of unspecified site of right female breast
+Cancer,C50.912,Malignant neoplasm of unspecified site of left female breast
+Cancer,C50.919,Malignant neoplasm of unspecified site of unspecified female breast
+Cancer,C50.929,Malignant neoplasm of unspecified site of unspecified male breast
+Cancer,C61,Malignant neoplasm of prostate
+Cancer,D05.12,Intraductal carcinoma in situ of left breast
+Cancer,D07.5,Carcinoma in situ of prostate
+Chronic Kidney Disease,127013003,Disorder of kidney due to diabetes mellitus (disorder)
+Chronic Kidney Disease,431855005,Chronic kidney disease stage 1 (disorder)
+Chronic Kidney Disease,431856006,Chronic kidney disease stage 2 (disorder)
+Chronic Kidney Disease,431857002,Chronic kidney disease stage 4 (disorder)
+Chronic Kidney Disease,433144002,Chronic kidney disease stage 3 (disorder)
+Chronic Kidney Disease,46177005,End-stage renal disease (disorder)
+Depression,370143000,Major depressive disorder (disorder)
+Diabetes,127013003,Disorder of kidney due to diabetes mellitus (disorder)
+Diabetes,1501000119109,Proliferative diabetic retinopathy due to type II diabetes mellitus
+Diabetes,1551000119108,Nonproliferative diabetic retinopathy due to type II diabetes mellitus
+Diabetes,157141000119108,Proteinuria due to type 2 diabetes mellitus (disorder)
+Diabetes,368581000119106,Neuropathy due to type 2 diabetes mellitus (disorder)
+Diabetes,44054006,Diabetes mellitus type 2 (disorder)
+Diabetes,60951000119105,Blindness due to type 2 diabetes mellitus (disorder)
+Diabetes,90781000119102,Microalbuminuria due to type 2 diabetes mellitus (disorder)
+Diabetes,97331000119101,Macular edema and retinopathy due to type 2 diabetes mellitus (disorder)
+Drug/Substance Abuse,5602001,Opioid abuse
+Drug/Substance Abuse,6525002,Dependent drug abuse (disorder)
+HIV/AIDS,86406008,Human immunodeficiency virus infection (disorder)
+Heart Failure,88805009,Chronic congestive heart failure (disorder)
+Hepatitis (Chronic Viral B & C),128302006,Chronic hepatitis C (disorder)
+Hyperlipidemia,302870006,Hypertriglyceridemia (disorder)
+Hyperlipidemia,55822004,Hyperlipidemia (disorder)
+Hypertension,59621000,Essential hypertension (disorder)
+Ischemic Heart Disease,22298006,Myocardial infarction (disorder)
+Ischemic Heart Disease,399211009,History of myocardial infarction (situation)
+Ischemic Heart Disease,399261000,History of coronary artery bypass grafting (situation)
+Ischemic Heart Disease,401303003,Acute ST segment elevation myocardial infarction (disorder)
+Ischemic Heart Disease,401314000,Acute non-ST segment elevation myocardial infarction (disorder)
+Ischemic Heart Disease,414545008,Ischemic heart disease (disorder)
+Ischemic Heart Disease,4557003,Preinfarction syndrome (disorder)
+Osteoporosis,64859006,Osteoporosis (disorder)
+Stroke,230690007,Cerebrovascular accident (disorder)

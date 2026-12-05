@@ -10,9 +10,13 @@ flowchart TD
   T[Typed query contract] --> V
   V --> D[Parameterized DuckDB queries]
   D --> R[Contract decisions and JSON or HTML report]
-  S[Official CMS aggregate CSV] --> E[Checksum and narrow ETL]
+  G[Synthea 4.0.0 CSV export] --> F[Cohort filter and condition crosswalk]
+  C[CMS 2017 chronic-condition file] --> F
+  F --> M[Prevalence, gap, MAE, RMSE, correlation]
+  M --> W[Static demo]
+  S[Official CMS enrollment CSV] --> E[Checksum and narrow ETL]
   E --> P[Public state-month extract]
-  P --> W[Browser comparison and exact tolerance]
+  P --> W
 ```
 
 ```mermaid
